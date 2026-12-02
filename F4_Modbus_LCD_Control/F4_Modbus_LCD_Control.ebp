@@ -25,7 +25,6 @@
 				</Compiler>
 				<Cpp>
 					<Add option="-mfloat-abi=hard" />
-					<Add option="-std=gnu++11" />
 					<Add option="-Wcomment" />
 					<Add option="-pedantic-errors" />
 					<Add option="-Wall" />
@@ -82,7 +81,6 @@
 				</Compiler>
 				<Cpp>
 					<Add option="-mfloat-abi=hard" />
-					<Add option="-std=gnu++11" />
 					<Add option="-Wcomment" />
 					<Add option="-pedantic-errors" />
 					<Add option="-Wall" />
@@ -119,6 +117,11 @@
 			<Add symbol="STM32F437xx" />
 			<Add directory="..\Config" />
 			<Add directory="..\Module" />
+			<Add directory="..\Module\Digini" />
+			<Add directory="..\Module\Digini\usb\inc" />
+			<Add directory="..\Module\Digini\Peripheral\inc\device\core" />
+			<Add directory="..\Module\Digini\Peripheral\inc\device\port\STM32F4xx" />
+			<Add directory="..\Module\stm32-mw-usb-device\Core\Inc" />
 			<Add directory="..\Config\Grafx" />
 			<Add directory="..\App\ressource\inc" />
 		</Compiler>
@@ -585,6 +588,44 @@
 		</Unit>
 		<Unit filename="..\module\Digini\String\inc\lib_string.h" />
 		<Unit filename="..\module\Digini\String\src\lib_string.cpp">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Config\usb_cfg.h" />
+		<Unit filename="..\Module\Digini\Peripheral\inc\port\STM32F4xx\lib_class_STM32F4_usb_backend.h" />
+		<Unit filename="..\Module\Digini\Peripheral\src\port\STM32F4xx\lib_class_STM32F4_usb_backend.cpp">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\Digini\Peripheral\src\port\interface\lib_class_usb_device.cpp">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\Digini\usb\src\lib_class_usb_class_base.cpp">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\Digini\usb\src\lib_class_usb_cdc.cpp">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\Digini\usb\src\lib_class_usb_hid.cpp">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\Digini\usb\src\lib_class_usb_msc.cpp">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\Digini\usb\src\lib_class_usb_dfu.cpp">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\Digini\usb\src\lib_class_usb_device_manager.cpp">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\Digini\usb\src\lib_usb_device_glue.cpp">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\stm32-mw-usb-device\Core\Src\usbd_core.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\stm32-mw-usb-device\Core\Src\usbd_ctlreq.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="..\Module\stm32-mw-usb-device\Core\Src\usbd_ioreq.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="..\module\Digini\usb\STM32F4\usbh_conf.c">

@@ -109,6 +109,7 @@ void _abort(void)
 
 set(SOURCES
     ${SYSCALLS_FILE}
+    ./App/src/task_usb_host.cpp
     ./App/ressource/src/BtMenuGray.cpp
     ./App/ressource/src/BtMenuNormal.cpp
     ./App/ressource/src/BtMenuPressed.cpp
@@ -215,6 +216,18 @@ set(SOURCES
     ./Module/Digini/Peripheral/src/port/STM32F4xx/lib_class_STM32F4_spi.cpp
     ./Module/Digini/Peripheral/src/port/STM32F4xx/lib_class_STM32F4_tim.cpp
     ./Module/Digini/Peripheral/src/port/STM32F4xx/lib_class_STM32F4_uart.cpp
+    ./Module/Digini/Peripheral/src/port/STM32F4xx/lib_class_STM32F4_usb_backend.cpp
+    ./Module/Digini/Peripheral/src/port/interface/lib_class_usb_device.cpp
+    ./Module/Digini/usb/src/lib_class_usb_class_base.cpp
+    ./Module/Digini/usb/src/lib_class_usb_cdc.cpp
+    ./Module/Digini/usb/src/lib_class_usb_hid.cpp
+    ./Module/Digini/usb/src/lib_class_usb_msc.cpp
+    ./Module/Digini/usb/src/lib_class_usb_dfu.cpp
+    ./Module/Digini/usb/src/lib_class_usb_device_manager.cpp
+    ./Module/Digini/usb/src/lib_usb_device_glue.cpp
+    ./Module/stm32-mw-usb-device/Core/Src/usbd_core.c
+    ./Module/stm32-mw-usb-device/Core/Src/usbd_ctlreq.c
+    ./Module/stm32-mw-usb-device/Core/Src/usbd_ioreq.c
     ./Module/Digini/Peripheral/src/port/STM32F4xx/lib_STM32F4_fmc_lcd.cpp
     ./Module/Digini/Peripheral/src/port/STM32F4xx/lib_STM32F4_io.cpp
     ./Module/Digini/Peripheral/src/port/STM32F4xx/lib_STM32F4_isr.cpp
@@ -317,6 +330,8 @@ target_include_directories(F4_Modbus_LCD_Control.elf PRIVATE
     ./Module/Digini/Peripheral/inc/device/port/STM32F4xx
     ./Module/Digini/Peripheral/inc/interface
     ./Module/Digini/Peripheral/inc/port/STM32F4xx
+    ./Module/Digini/usb/inc
+    ./Module/stm32-mw-usb-device/Core/Inc
     ./Module/Digini/RTOS_Wrapper/src/nOS
     ./Module/Digini/String/inc
     ./Module/Digini/Utility/inc

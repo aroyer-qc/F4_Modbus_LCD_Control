@@ -57,9 +57,16 @@ class FatFS_USB_Key;
 // X-Macro(s)
 //-------------------------------------------------------------------------------------------------
 
+#if (DIGINI_FATFS_USE_USB_KEY == DEF_ENABLED)
+#define FAT_FS_USB_KEY_DRIVE_DEF(X_DRIVE) \
+    X_DRIVE( DISK_USB_KEY,      FatFS_USB_Key,        USB_KeyDisk,          nullptr )
+#else
+#define FAT_FS_USB_KEY_DRIVE_DEF(X_DRIVE)
+#endif
+
 #define FAT_FS_DRIVE_DEF(X_DRIVE)\
 /*  		 ID of Disk,        Specific FatFs class, Object to create,    Parameter for     */          \
     X_DRIVE( DISK_SPI_FLASH,   	FatFS_SPI_Memory,     SPI_FlashDisk,        (void*)&SPI_FlashParameter)	 \
-    X_DRIVE( DISK_USB_KEY,      FatFS_USB_Key,        USB_KeyDisk,          nullptr )		             \
+    FAT_FS_USB_KEY_DRIVE_DEF(X_DRIVE)
 
 //-------------------------------------------------------------------------------------------------

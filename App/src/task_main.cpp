@@ -103,7 +103,9 @@ void TaskMain::Run(void)
   #if (DIGINI_USE_FATFS == DEF_ENABLED)
 	// Check if the drive has a file system, then if no error but it has no file system it will be formatted.
 	CheckAndFormatDrive(DISK_SPI_FLASH);
+    #if (DIGINI_FATFS_USE_USB_KEY == DEF_ENABLED)
 	CheckAndFormatDrive(DISK_USB_KEY);
+    #endif
   #endif
 
     for(;;)

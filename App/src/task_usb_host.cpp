@@ -29,6 +29,7 @@
 //-------------------------------------------------------------------------------------------------
 
 #include "./lib_digini.h"
+#if (USE_USB_DRIVER == DEF_ENABLED) && (USE_USB_HOST_DRIVER == DEF_ENABLED)
 #define TASK_USB_HOST_GLOBAL
 #include "task_usb_host.h"
 #undef  TASK_USB_HOST_GLOBAL
@@ -357,3 +358,5 @@ void HAL_HCD_PortDisabled_Callback(HCD_HandleTypeDef *hhcd)
 } // extern "C"
 
 // ---------------------------------------------------------------------------------------------------------
+
+#endif // USB host

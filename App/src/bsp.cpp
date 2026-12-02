@@ -41,7 +41,9 @@
 #include "bsp.h"
 #undef  BSP_GLOBAL
 #include "task_main.h"
+#if (USE_USB_DRIVER == DEF_ENABLED) && (USE_USB_HOST_DRIVER == DEF_ENABLED)
 #include "task_usb_host.h"
+#endif
 
 
 //-------------------------------------------------------------------------------------------------
@@ -103,8 +105,17 @@ SystemState_e BSP_PostOS_Initialize(void)
     State = DIGINI_PostInitialize();
     pMainTask->Initialize();
 
-  #if (USE_USB_DRIVER == DEF_ENABLED)
-	pUSB_HostTask->Initialize();
+  #if (USE_USB_DRIVER == DEF_ENABLED) && (USE_USB_HOST_DRIVER == DEF_ENABLED)
+    if(State == SYS_READY)
+    {
+        State = pUSB_HostTask->Initialize();
+    }
+  #elif (USE_USB_DRIVER == DEF_ENABLED) && (USE_USB_DEVICE_DRIVER == DEF_ENABLED)
+    if(State == SYS_READY)
+    {
+        IO_GroupPinInit(IO_USB_ON_PORT_A);
+        State = myUSB_DeviceManager.Initialize(USB_DEVICE_OBJECT);
+    }
   #endif
 
     return State;

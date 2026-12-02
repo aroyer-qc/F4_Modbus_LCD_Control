@@ -37,6 +37,39 @@ extern "C"
 
 //-------------------------------------------------------------------------------------------------
 //
+// Function:       OTG_FS_IRQHandler
+// Parameter(s):   void
+// Return:         void
+// Description:    Dispatch FS device interrupts to the object serviced by the USB manager.
+//
+//-------------------------------------------------------------------------------------------------
+#if (USE_USB_DRIVER == DEF_ENABLED) && (USE_USB_DEVICE_DRIVER == DEF_ENABLED)
+NOS_ISR(OTG_FS_IRQHandler)
+{
+    USB_DEVICE_OBJECT.IRQHandler();
+}
+
+//-------------------------------------------------------------------------------------------------
+//
+// Function:       DebugTrap
+// Parameter(s):   Reason - IRQ associated with an unrecoverable controller error
+// Return:         void
+// Description:    Retain the USB controller error for the debugger and stop execution.
+//
+//-------------------------------------------------------------------------------------------------
+void DebugTrap(int32_t Reason)
+{
+    volatile int32_t IRQ_Trap = Reason;
+    VAR_UNUSED(IRQ_Trap);
+    for(;;)
+    {
+        __NOP();
+    }
+}
+#endif
+
+//-------------------------------------------------------------------------------------------------
+//
 //  DDDDD  MM    MM  AAAA
 //  DD  DD MMM  MMM AA  AA
 //  DD  DD MMMMMMMM AAAAAA
